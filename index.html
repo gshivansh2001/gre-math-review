@@ -1,0 +1,927 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>GRE Math Review — ETS Study Tool</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=DM+Mono:wght@400;500&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0d0d0f;--s1:#141417;--s2:#1c1c21;--s3:#242429;
+  --br:#2a2a32;--acc:#c8a96e;--p2:#7c6fd4;--p3:#4db89e;--p4:#e05c5c;
+  --txt:#e8e6df;--txt2:#9d9b94;--txt3:#5a5856;
+  --ok:#4db89e;--ng:#e05c5c;--star:#f0c040;
+  --r:10px;--rl:16px;
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%}
+body{background:var(--bg);color:var(--txt);font-family:'DM Sans',sans-serif;font-size:15px;line-height:1.6}
+
+nav{display:flex;align-items:center;gap:8px;padding:10px 16px;border-bottom:1px solid var(--br);background:var(--s1);position:sticky;top:0;z-index:100}
+.brand{font-family:'Playfair Display',serif;font-size:16px;font-weight:700;color:var(--acc);white-space:nowrap;margin-right:2px}
+.tabs{display:flex;gap:2px;flex:1}
+.tab{padding:6px 11px;border-radius:8px;background:none;border:none;color:var(--txt2);font-family:'DM Sans',sans-serif;font-size:12px;font-weight:500;cursor:pointer;transition:all .15s;white-space:nowrap}
+.tab:hover{background:var(--s2);color:var(--txt)}
+.tab.on{background:var(--s3);color:var(--acc)}
+.nav-r{font-size:11px;color:var(--txt3);font-family:'DM Mono',monospace;white-space:nowrap}
+
+main{max-width:960px;margin:0 auto;padding:20px 14px 80px}
+.page{display:none}.page.on{display:block}
+
+.btn{padding:9px 16px;border-radius:var(--r);border:none;cursor:pointer;font-family:'DM Sans',sans-serif;font-size:13px;font-weight:500;transition:all .15s;display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.bp{background:var(--acc);color:#1a1408}.bp:hover{background:#d4b87a}
+.bs{background:var(--s2);color:var(--txt);border:1px solid var(--br)}.bs:hover{background:var(--s3)}
+.btn-sm{padding:6px 11px;font-size:12px}
+.btn:disabled{opacity:.35;cursor:not-allowed}
+.bok{background:rgba(77,184,158,.15);color:var(--ok);border:1px solid rgba(77,184,158,.3)}.bok:hover{background:rgba(77,184,158,.25)}
+.bng{background:rgba(224,92,92,.12);color:var(--ng);border:1px solid rgba(224,92,92,.25)}.bng:hover{background:rgba(224,92,92,.2)}
+.bstar{background:rgba(240,192,64,.1);color:var(--star);border:1px solid rgba(240,192,64,.3)}.bstar.on{background:rgba(240,192,64,.2)}
+
+/* HOME */
+.stats-row{display:flex;gap:10px;margin-bottom:22px;flex-wrap:wrap}
+.sc{background:var(--s1);border:1px solid var(--br);border-radius:var(--rl);padding:14px 18px;flex:1;min-width:110px}
+.sl{font-size:10px;color:var(--txt3);text-transform:uppercase;letter-spacing:.08em;margin-bottom:3px}
+.sv{font-size:22px;font-weight:600;font-family:'Playfair Display',serif}
+.parts-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-bottom:24px}
+.pc{background:var(--s1);border:1px solid var(--br);border-radius:var(--rl);padding:18px;cursor:pointer;transition:all .2s;position:relative;overflow:hidden}
+.pc:hover{border-color:var(--cc,var(--acc));transform:translateY(-1px)}
+.pc::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:var(--cc,var(--acc))}
+.pc-icon{font-size:26px;margin-bottom:8px}
+.pc-title{font-family:'Playfair Display',serif;font-size:18px;font-weight:600;margin-bottom:4px}
+.pc-meta{font-size:12px;color:var(--txt2);margin-bottom:10px}
+.pbar{height:4px;background:var(--s3);border-radius:2px;overflow:hidden;margin-top:6px}
+.pfill{height:100%;border-radius:2px;transition:width .4s}
+.pbar-lbl{display:flex;justify-content:space-between;font-size:10px;color:var(--txt3);margin-top:4px}
+
+/* STUDY */
+.viewer-wrap{display:grid;grid-template-columns:1fr 320px;gap:14px}
+.pdf-panel{background:var(--s1);border:1px solid var(--br);border-radius:var(--rl);overflow:hidden;display:flex;flex-direction:column}
+.pdf-tb{display:flex;align-items:center;gap:7px;padding:9px 12px;border-bottom:1px solid var(--br);flex-wrap:wrap;background:var(--s2)}
+.pdf-tb .pi{font-family:'DM Mono',monospace;font-size:11px;color:var(--txt2);white-space:nowrap}
+.pdf-frame{border:none;width:100%;height:620px;background:#f5f5f5}
+.page-inp{width:50px;padding:4px 6px;background:var(--s3);border:1px solid var(--br);border-radius:6px;color:var(--txt);font-size:12px;text-align:center;outline:none}
+.jump-pills{display:flex;gap:4px;flex-wrap:wrap;margin-top:6px}
+.jp{padding:3px 9px;border-radius:20px;background:var(--s3);border:1px solid var(--br);font-size:11px;cursor:pointer;color:var(--txt2);transition:all .15s;font-family:'DM Mono',monospace}
+.jp:hover{color:var(--acc);border-color:var(--acc)}
+.jp.cur{background:rgba(200,169,110,.15);color:var(--acc);border-color:rgba(200,169,110,.4)}
+
+/* SIDE PANEL */
+.side{display:flex;flex-direction:column;gap:10px}
+.sc-panel{background:var(--s1);border:1px solid var(--br);border-radius:var(--rl);overflow:hidden}
+.sc-hd{display:flex;align-items:center;justify-content:space-between;padding:10px 14px;border-bottom:1px solid var(--br)}
+.sc-ht{font-size:12px;font-weight:600}
+.sc-bd{padding:12px}
+.topic-row{display:flex;align-items:center;gap:8px;padding:5px 0;cursor:pointer}
+.topic-row:hover .tr-title{color:var(--acc)}
+.check-box{width:22px;height:22px;border-radius:6px;background:var(--s2);border:1px solid var(--br);cursor:pointer;font-size:11px;display:flex;align-items:center;justify-content:center;transition:all .15s;flex-shrink:0}
+.check-box:hover{border-color:var(--ok)}
+.check-box.done{background:rgba(77,184,158,.15);border-color:var(--ok);color:var(--ok)}
+.tr-info{flex:1}
+.tr-title{font-size:13px;font-weight:500;transition:color .15s}
+.tr-sub{font-size:10px;color:var(--txt3)}
+.fml-item{background:var(--s2);border-radius:var(--r);padding:8px 10px;margin-bottom:6px;cursor:pointer;transition:background .15s;border-left:2px solid transparent}
+.fml-item:hover{background:var(--s3)}
+.fml-item.starred{border-left-color:var(--star)}
+.fml-title{font-size:11px;font-weight:600;margin-bottom:2px}
+.fml-text{font-family:'DM Mono',monospace;font-size:11px;color:var(--txt2);line-height:1.5}
+
+/* EXERCISES */
+.filter-row{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}
+.fp{padding:5px 12px;border-radius:20px;background:var(--s2);border:1px solid var(--br);font-size:12px;cursor:pointer;transition:all .15s;color:var(--txt2)}
+.fp:hover,.fp.on{background:var(--s3);color:var(--acc);border-color:rgba(200,169,110,.4)}
+.ex-card{background:var(--s1);border:1px solid var(--br);border-radius:var(--rl);margin-bottom:10px;overflow:hidden;transition:border-color .15s}
+.ex-card:hover{border-color:var(--br)}
+.ex-hd{display:flex;align-items:center;gap:10px;padding:13px 16px;cursor:pointer;transition:background .15s}
+.ex-hd:hover{background:var(--s2)}
+.ex-label{font-family:'DM Mono',monospace;font-size:10px;min-width:56px;padding:3px 7px;border-radius:20px;text-align:center}
+.ex-prev{font-size:13px;color:var(--txt2);flex:1;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.ex-st{font-size:11px;white-space:nowrap}
+.st-correct{color:var(--ok)}.st-wrong{color:var(--ng)}.st-hard{color:var(--star)}.st-unseen{color:var(--txt3)}
+.ex-body{display:none;padding:16px;border-top:1px solid var(--br)}
+.ex-body.open{display:block}
+.ex-q{font-family:'DM Mono',monospace;font-size:13px;white-space:pre-wrap;line-height:1.8;background:var(--s2);padding:14px;border-radius:var(--r);border-left:3px solid var(--acc);margin-bottom:14px;color:var(--txt)}
+.ex-ans{display:none;background:rgba(77,184,158,.08);border:1px solid rgba(77,184,158,.2);border-radius:var(--r);padding:12px;font-family:'DM Mono',monospace;font-size:13px;color:var(--ok);white-space:pre-wrap;line-height:1.7;margin-top:10px}
+.ex-ans.open{display:block}
+.ex-btns{display:flex;gap:7px;flex-wrap:wrap}
+.pdf-link{font-size:12px;color:var(--acc);text-decoration:none;padding:5px 10px;border:1px solid rgba(200,169,110,.3);border-radius:20px;margin-left:auto}
+.pdf-link:hover{background:rgba(200,169,110,.1)}
+
+/* FORMULAS PAGE */
+.fml-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px}
+.fml-card{background:var(--s1);border:1px solid var(--br);border-radius:var(--r);padding:14px;cursor:pointer;transition:all .15s;border-left:3px solid transparent}
+.fml-card:hover{background:var(--s2)}
+.fml-card.starred{border-left-color:var(--star)}
+.fml-card-title{font-size:13px;font-weight:600;margin-bottom:5px}
+.fml-card-formula{font-family:'DM Mono',monospace;font-size:12px;color:var(--txt2);line-height:1.6}
+.fml-card-hint{font-size:10px;color:var(--txt3);margin-top:6px}
+
+/* FORMULA QUIZ */
+.fq-wrap{max-width:560px;margin:0 auto}
+.fq-picker{background:var(--s1);border:1px solid var(--br);border-radius:var(--rl);padding:24px}
+.fq-card{background:var(--s1);border:1px solid var(--br);border-radius:20px;padding:32px;text-align:center}
+.fq-hint{font-size:11px;text-transform:uppercase;letter-spacing:.1em;color:var(--txt3);margin-bottom:16px}
+.fq-q{font-family:'Playfair Display',serif;font-size:26px;font-weight:600;margin-bottom:6px}
+.fq-section{font-size:12px;color:var(--txt3);margin-bottom:20px}
+.fq-ans{display:none;font-family:'DM Mono',monospace;font-size:15px;color:var(--ok);padding:16px;background:rgba(77,184,158,.08);border:1px solid rgba(77,184,158,.2);border-radius:var(--r);margin-bottom:20px;line-height:1.6}
+.fq-ans.show{display:block}
+.fq-pbar{height:4px;background:var(--s3);border-radius:2px;overflow:hidden;margin-bottom:20px}
+.fq-pfill{height:100%;background:var(--acc);transition:width .3s}
+.mode-btn{display:flex;align-items:center;gap:12px;padding:14px 16px;background:var(--s2);border:1px solid var(--br);border-radius:var(--r);cursor:pointer;margin-bottom:9px;transition:all .15s;width:100%;text-align:left}
+.mode-btn:hover{border-color:var(--acc);background:var(--s3)}
+.mode-icon{font-size:20px;min-width:26px}
+.mode-title{font-size:14px;font-weight:500}
+.mode-sub{font-size:12px;color:var(--txt2);margin-top:1px}
+
+/* CHEAT SHEET */
+.cs-section{margin-bottom:28px}
+.cs-title{font-family:'Playfair Display',serif;font-size:18px;font-weight:600;margin-bottom:14px;padding-bottom:8px;border-bottom:1px solid var(--br)}
+.cs-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:8px}
+.cs-item{background:var(--s1);border:1px solid var(--br);border-radius:var(--r);padding:12px}
+.cs-label{font-size:11px;font-weight:600;color:var(--acc);margin-bottom:4px}
+.cs-val{font-family:'DM Mono',monospace;font-size:12px;color:var(--txt2);line-height:1.6}
+
+.toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:var(--s3);border:1px solid var(--br);padding:9px 20px;border-radius:30px;font-size:13px;color:var(--txt);opacity:0;transition:opacity .2s;pointer-events:none;z-index:999;white-space:nowrap}
+.toast.show{opacity:1}
+
+@media(max-width:680px){
+  .parts-grid{grid-template-columns:1fr}
+  .viewer-wrap{grid-template-columns:1fr}
+  .side{display:none}
+  .pdf-frame{height:500px}
+  .tab{font-size:11px;padding:5px 7px}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="brand">GRE Math</div>
+  <div class="tabs">
+    <button class="tab on"  onclick="showPage('home')">Home</button>
+    <button class="tab" onclick="showPage('study')">Study</button>
+    <button class="tab" onclick="showPage('exercises')">Exercises</button>
+    <button class="tab" onclick="showPage('formulas')">Formulas</button>
+    <button class="tab" onclick="showPage('fquiz')">Quiz</button>
+    <button class="tab" onclick="showPage('cheatsheet')">Cheat Sheet</button>
+  </div>
+  <div class="nav-r" id="nav-r">0/26 topics</div>
+</nav>
+
+<main>
+
+<!-- ══ HOME ══ -->
+<div class="page on" id="page-home">
+  <div style="display:flex;align-items:baseline;justify-content:space-between;margin-bottom:18px;flex-wrap:wrap;gap:8px">
+    <h1 style="font-family:'Playfair Display',serif;font-size:26px;font-weight:700">GRE Math Review</h1>
+    <span style="font-size:12px;color:var(--txt3)">ETS Official · 198 pages · 4 parts · 26 topics</span>
+  </div>
+  <div class="stats-row">
+    <div class="sc"><div class="sl">Topics Done</div><div class="sv" style="color:var(--ok)" id="s-topics">0/26</div></div>
+    <div class="sc"><div class="sl">Exercises</div><div class="sv" style="color:var(--acc)" id="s-ex">0/50</div></div>
+    <div class="sc"><div class="sl">Formulas ⭐</div><div class="sv" style="color:var(--star)" id="s-fml">0</div></div>
+    <div class="sc"><div class="sl">Hard ⚑</div><div class="sv" style="color:var(--ng)" id="s-hard">0</div></div>
+  </div>
+  <div class="parts-grid" id="home-parts"></div>
+  <div style="display:flex;gap:9px;flex-wrap:wrap">
+    <button class="btn bp" onclick="showPage('study')">📖 Open PDF Reader</button>
+    <button class="btn bs" onclick="showPage('exercises')">✏️ Practice Exercises</button>
+    <button class="btn bs" onclick="showPage('fquiz')">🎯 Formula Flashcards</button>
+    <button class="btn bs" onclick="showPage('cheatsheet')">📋 Cheat Sheet</button>
+  </div>
+</div>
+
+<!-- ══ STUDY ══ -->
+<div class="page" id="page-study">
+
+  <!-- Part selector -->
+  <div id="part-picker">
+    <div style="display:flex;align-items:center;gap:10px;margin-bottom:18px">
+      <h2 style="font-family:'Playfair Display',serif;font-size:20px">Study Guide</h2>
+      <span style="font-size:12px;color:var(--txt2)">Pick a part to open the PDF reader</span>
+    </div>
+    <div class="parts-grid" id="study-parts"></div>
+    <div style="margin-top:8px">
+      <button class="btn bs" onclick="openViewer('arithmetic',3)">Open Full Book (p.1)</button>
+    </div>
+  </div>
+
+  <!-- Viewer -->
+  <div id="viewer-panel" style="display:none">
+    <div style="display:flex;align-items:center;gap:9px;margin-bottom:14px;flex-wrap:wrap">
+      <button class="btn bs btn-sm" onclick="backToPicker()">← Parts</button>
+      <h2 style="font-family:'Playfair Display',serif;font-size:18px" id="vwr-title">Arithmetic</h2>
+      <span id="vwr-badge" style="font-size:11px;color:var(--txt3);font-family:'DM Mono',monospace"></span>
+    </div>
+    <div class="viewer-wrap">
+
+      <!-- PDF -->
+      <div class="pdf-panel">
+        <div class="pdf-tb">
+          <button class="btn bs btn-sm" onclick="pdfPrev()">◀</button>
+          <input class="page-inp" id="pg-inp" type="number" min="1" max="198" value="1" onchange="gotoPage(+this.value)">
+          <span class="pi">/ 198</span>
+          <button class="btn bs btn-sm" onclick="pdfNext()">▶</button>
+          <span class="pi" id="pg-label" style="margin-left:4px;color:var(--txt3)"></span>
+        </div>
+        <div class="jump-pills" id="jump-pills" style="padding:8px 12px 6px;border-bottom:1px solid var(--br)"></div>
+        <iframe id="pdf-frame" class="pdf-frame" src="gre-math-review.pdf#page=1" title="GRE Math Review"></iframe>
+      </div>
+
+      <!-- Side panel -->
+      <div class="side">
+
+        <!-- Topics checklist -->
+        <div class="sc-panel">
+          <div class="sc-hd">
+            <span class="sc-ht" id="side-topics-title">Topics</span>
+            <span style="font-size:11px;color:var(--txt3)" id="side-topics-done"></span>
+          </div>
+          <div class="sc-bd" id="side-topics"></div>
+        </div>
+
+        <!-- Key formulas -->
+        <div class="sc-panel">
+          <div class="sc-hd">
+            <span class="sc-ht">Key Formulas</span>
+            <button class="btn bs btn-sm" onclick="showPage('formulas')" style="font-size:10px;padding:3px 8px">All →</button>
+          </div>
+          <div class="sc-bd" id="side-formulas" style="max-height:280px;overflow-y:auto"></div>
+        </div>
+
+        <!-- Exercises link -->
+        <div class="sc-panel">
+          <div class="sc-bd">
+            <button class="btn bp" id="side-ex-btn" style="width:100%;justify-content:center">✏️ Exercises</button>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ EXERCISES ══ -->
+<div class="page" id="page-exercises">
+  <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;flex-wrap:wrap;gap:8px">
+    <h2 style="font-family:'Playfair Display',serif;font-size:20px">Practice Exercises</h2>
+    <div style="display:flex;gap:7px">
+      <button class="btn bs btn-sm" onclick="collapseAll()">Collapse All</button>
+      <button class="btn bs btn-sm" style="color:var(--ng)" onclick="resetExProgress()">Reset</button>
+    </div>
+  </div>
+  <div class="filter-row" id="ex-filters">
+    <button class="fp on" data-f="all"     onclick="filterEx('all',this)">All (50)</button>
+    <button class="fp"    data-f="arithmetic"   onclick="filterEx('arithmetic',this)">🔢 Arithmetic (13)</button>
+    <button class="fp"    data-f="algebra"      onclick="filterEx('algebra',this)">📐 Algebra (17)</button>
+    <button class="fp"    data-f="geometry"     onclick="filterEx('geometry',this)">📏 Geometry (8)</button>
+    <button class="fp"    data-f="data_analysis" onclick="filterEx('data_analysis',this)">📊 Data Analysis (12)</button>
+    <button class="fp"    data-f="hard"    onclick="filterEx('hard',this)">⚑ Hard</button>
+  </div>
+  <div id="ex-list"></div>
+</div>
+
+<!-- ══ FORMULAS ══ -->
+<div class="page" id="page-formulas">
+  <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;flex-wrap:wrap;gap:8px">
+    <h2 style="font-family:'Playfair Display',serif;font-size:20px">Formula Sheet</h2>
+    <span style="font-size:12px;color:var(--txt3)">44 formulas · click any to ⭐ star for quiz</span>
+  </div>
+  <div class="filter-row" id="fml-filters">
+    <button class="fp on" onclick="filterFml('all',this)">All (44)</button>
+    <button class="fp" onclick="filterFml('arithmetic',this)">Arithmetic (8)</button>
+    <button class="fp" onclick="filterFml('algebra',this)">Algebra (11)</button>
+    <button class="fp" onclick="filterFml('geometry',this)">Geometry (14)</button>
+    <button class="fp" onclick="filterFml('data_analysis',this)">Data Analysis (11)</button>
+    <button class="fp" onclick="filterFml('starred',this)">⭐ Starred</button>
+  </div>
+  <div class="fml-grid" id="fml-grid"></div>
+</div>
+
+<!-- ══ FORMULA QUIZ ══ -->
+<div class="page" id="page-fquiz">
+  <div class="fq-wrap">
+
+    <div id="fq-picker">
+      <h2 style="font-family:'Playfair Display',serif;font-size:20px;margin-bottom:16px">Formula Flashcards</h2>
+      <div class="fq-picker">
+        <div style="font-size:14px;color:var(--txt2);margin-bottom:18px">See the formula name → recall the formula. Space to reveal, → knew it, ← missed it.</div>
+        <button class="mode-btn" onclick="startFQ('all')">
+          <span class="mode-icon">📐</span>
+          <span><div class="mode-title">All Formulas</div><div class="mode-sub">44 formulas across all topics</div></span>
+        </button>
+        <button class="mode-btn" onclick="startFQ('starred')" id="fq-star-btn">
+          <span class="mode-icon">⭐</span>
+          <span><div class="mode-title">Starred Only</div><div class="mode-sub" id="fq-star-sub">0 starred formulas</div></span>
+        </button>
+        <button class="mode-btn" onclick="startFQ('geometry')">
+          <span class="mode-icon">📏</span>
+          <span><div class="mode-title">Geometry</div><div class="mode-sub">14 geometry formulas</div></span>
+        </button>
+        <button class="mode-btn" onclick="startFQ('algebra')">
+          <span class="mode-icon">🔣</span>
+          <span><div class="mode-title">Algebra</div><div class="mode-sub">11 algebra formulas</div></span>
+        </button>
+        <button class="mode-btn" onclick="startFQ('data_analysis')">
+          <span class="mode-icon">📊</span>
+          <span><div class="mode-title">Data Analysis</div><div class="mode-sub">11 data analysis formulas</div></span>
+        </button>
+        <button class="mode-btn" onclick="startFQ('arithmetic')">
+          <span class="mode-icon">🔢</span>
+          <span><div class="mode-title">Arithmetic</div><div class="mode-sub">8 arithmetic formulas</div></span>
+        </button>
+      </div>
+    </div>
+
+    <div id="fq-active" style="display:none">
+      <div style="display:flex;align-items:center;gap:10px;margin-bottom:14px">
+        <button class="btn bs btn-sm" onclick="quitFQ()">← Quit</button>
+        <div style="flex:1"><div class="fq-pbar"><div class="fq-pfill" id="fq-pbar" style="width:0%"></div></div></div>
+        <span style="font-family:'DM Mono',monospace;font-size:11px;color:var(--txt3)" id="fq-ctr">0/0</span>
+      </div>
+      <div class="fq-card">
+        <div class="fq-hint">What is the formula for:</div>
+        <div class="fq-q" id="fq-q">—</div>
+        <div class="fq-section" id="fq-s"></div>
+        <div class="fq-ans" id="fq-a"></div>
+        <div id="fq-btns" style="display:flex;gap:10px;justify-content:center">
+          <button class="btn bp" onclick="revealFQ()">Reveal →</button>
+        </div>
+      </div>
+      <div style="text-align:center;margin-top:12px;font-size:12px;color:var(--txt3)">
+        Keyboard: Space = reveal · → = knew it · ← = missed it
+      </div>
+    </div>
+
+    <div id="fq-done" style="display:none;text-align:center;padding:40px 20px">
+      <div style="font-size:42px;margin-bottom:12px">✅</div>
+      <h2 style="font-family:'Playfair Display',serif;font-size:22px;margin-bottom:8px">All done!</h2>
+      <p style="color:var(--txt2);margin-bottom:22px">You went through all formulas in this set.</p>
+      <div style="display:flex;gap:9px;justify-content:center;flex-wrap:wrap">
+        <button class="btn bp" id="fq-again">Go Again</button>
+        <button class="btn bs" onclick="quitFQ()">Back</button>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ══ CHEAT SHEET ══ -->
+<div class="page" id="page-cheatsheet">
+  <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:20px;flex-wrap:wrap;gap:8px">
+    <h2 style="font-family:'Playfair Display',serif;font-size:20px">GRE Math Cheat Sheet</h2>
+    <span style="font-size:12px;color:var(--txt3)">Quick-reference rules & facts</span>
+  </div>
+
+  <!-- ARITHMETIC -->
+  <div class="cs-section">
+    <div class="cs-title" style="color:var(--acc)">🔢 Arithmetic</div>
+    <div class="cs-grid">
+      <div class="cs-item"><div class="cs-label">Percent Change</div><div class="cs-val">% change = (new − old) / old × 100<br>Positive = increase, Negative = decrease</div></div>
+      <div class="cs-item"><div class="cs-label">Percent of a Number</div><div class="cs-val">part = (percent / 100) × whole<br>whole = part / (percent / 100)</div></div>
+      <div class="cs-item"><div class="cs-label">LCM & GCD</div><div class="cs-val">LCM(a,b) × GCD(a,b) = a × b<br>GCD = largest common factor</div></div>
+      <div class="cs-item"><div class="cs-label">Odd / Even Rules</div><div class="cs-val">odd + odd = even<br>odd × odd = odd<br>even × anything = even</div></div>
+      <div class="cs-item"><div class="cs-label">Exponent Rules</div><div class="cs-val">aᵐ × aⁿ = aᵐ⁺ⁿ<br>aᵐ / aⁿ = aᵐ⁻ⁿ<br>(aᵐ)ⁿ = aᵐⁿ<br>a⁰ = 1, a⁻ⁿ = 1/aⁿ</div></div>
+      <div class="cs-item"><div class="cs-label">Radical Rules</div><div class="cs-val">√(ab) = √a × √b<br>√(a/b) = √a / √b<br>√a² = |a|</div></div>
+      <div class="cs-item"><div class="cs-label">Prime Factorization</div><div class="cs-val">Every integer > 1 is either prime or a unique product of primes.<br>2 is the only even prime.</div></div>
+      <div class="cs-item"><div class="cs-label">Divisibility Quick Rules</div><div class="cs-val">÷2: last digit even<br>÷3: digit sum divisible by 3<br>÷4: last 2 digits ÷ 4<br>÷5: ends in 0 or 5<br>÷9: digit sum ÷ 9</div></div>
+    </div>
+  </div>
+
+  <!-- ALGEBRA -->
+  <div class="cs-section">
+    <div class="cs-title" style="color:var(--p2)">📐 Algebra</div>
+    <div class="cs-grid">
+      <div class="cs-item"><div class="cs-label">Quadratic Formula</div><div class="cs-val">x = (−b ± √(b²−4ac)) / 2a<br>for ax² + bx + c = 0</div></div>
+      <div class="cs-item"><div class="cs-label">Discriminant</div><div class="cs-val">b²−4ac &gt; 0 → 2 real roots<br>b²−4ac = 0 → 1 real root<br>b²−4ac &lt; 0 → no real roots</div></div>
+      <div class="cs-item"><div class="cs-label">Key Identities</div><div class="cs-val">(a+b)² = a²+2ab+b²<br>(a−b)² = a²−2ab+b²<br>a²−b² = (a+b)(a−b)</div></div>
+      <div class="cs-item"><div class="cs-label">Slope & Lines</div><div class="cs-val">m = (y₂−y₁)/(x₂−x₁)<br>y = mx + b<br>Parallel: equal slopes<br>Perpendicular: m₁×m₂ = −1</div></div>
+      <div class="cs-item"><div class="cs-label">Distance & Midpoint</div><div class="cs-val">d = √[(Δx)² + (Δy)²]<br>M = ((x₁+x₂)/2, (y₁+y₂)/2)</div></div>
+      <div class="cs-item"><div class="cs-label">Circle Equation</div><div class="cs-val">(x−h)² + (y−k)² = r²<br>center (h, k), radius r</div></div>
+      <div class="cs-item"><div class="cs-label">Inequalities</div><div class="cs-val">Flip sign when multiplying/<br>dividing by a negative.<br>|x| &lt; a ↔ −a &lt; x &lt; a<br>|x| &gt; a ↔ x &lt; −a or x &gt; a</div></div>
+      <div class="cs-item"><div class="cs-label">Systems of Equations</div><div class="cs-val">Substitution or elimination.<br>2 equations needed for<br>2 unknowns.</div></div>
+    </div>
+  </div>
+
+  <!-- GEOMETRY -->
+  <div class="cs-section">
+    <div class="cs-title" style="color:var(--p3)">📏 Geometry</div>
+    <div class="cs-grid">
+      <div class="cs-item"><div class="cs-label">Triangle Facts</div><div class="cs-val">Sum of angles = 180°<br>Area = ½ × base × height<br>Exterior angle = sum of 2 non-adjacent interior angles</div></div>
+      <div class="cs-item"><div class="cs-label">Pythagorean Theorem</div><div class="cs-val">a² + b² = c²<br>Common triples: 3-4-5, 5-12-13, 8-15-17, 7-24-25</div></div>
+      <div class="cs-item"><div class="cs-label">Special Triangles</div><div class="cs-val">30-60-90: x : x√3 : 2x<br>45-45-90: x : x : x√2</div></div>
+      <div class="cs-item"><div class="cs-label">Similar Triangles</div><div class="cs-val">Corresponding sides proportional.<br>Areas ratio = (side ratio)²</div></div>
+      <div class="cs-item"><div class="cs-label">Circles</div><div class="cs-val">C = 2πr = πd<br>A = πr²<br>Arc = (θ/360) × 2πr<br>Sector area = (θ/360) × πr²</div></div>
+      <div class="cs-item"><div class="cs-label">Polygon Angles</div><div class="cs-val">Interior sum = (n−2)×180°<br>Each angle of regular n-gon:<br>= (n−2)×180° / n</div></div>
+      <div class="cs-item"><div class="cs-label">Quadrilaterals</div><div class="cs-val">Rectangle: A = lw<br>Parallelogram: A = bh<br>Trapezoid: A = ½(b₁+b₂)h<br>Rhombus: A = ½d₁d₂</div></div>
+      <div class="cs-item"><div class="cs-label">3D Figures</div><div class="cs-val">Rectangular solid: V = lwh<br>Cylinder: V = πr²h<br>Sphere: V = (4/3)πr³<br>SA cylinder: 2πr² + 2πrh</div></div>
+      <div class="cs-item"><div class="cs-label">Parallel Lines Cut by Transversal</div><div class="cs-val">Alternate interior angles equal.<br>Corresponding angles equal.<br>Co-interior angles supplementary.</div></div>
+    </div>
+  </div>
+
+  <!-- DATA ANALYSIS -->
+  <div class="cs-section">
+    <div class="cs-title" style="color:var(--p4)">📊 Data Analysis</div>
+    <div class="cs-grid">
+      <div class="cs-item"><div class="cs-label">Mean / Average</div><div class="cs-val">x̄ = sum / n<br>If you know mean and n, you know the sum.</div></div>
+      <div class="cs-item"><div class="cs-label">Median & Mode</div><div class="cs-val">Median: middle value when sorted.<br>(avg of 2 middle if n is even)<br>Mode: most frequent value.</div></div>
+      <div class="cs-item"><div class="cs-label">Standard Deviation</div><div class="cs-val">Measures spread from mean.<br>Higher SD = more spread out.<br>≈68% of normal data within ±1 SD.</div></div>
+      <div class="cs-item"><div class="cs-label">Counting: Multiplication</div><div class="cs-val">If event A has m outcomes and event B has n, then A then B has m×n outcomes.</div></div>
+      <div class="cs-item"><div class="cs-label">Permutations (order matters)</div><div class="cs-val">P(n,r) = n! / (n−r)!<br>e.g. arrange 3 from 5: 5×4×3 = 60</div></div>
+      <div class="cs-item"><div class="cs-label">Combinations (order doesn't matter)</div><div class="cs-val">C(n,r) = n! / [r!(n−r)!]<br>e.g. choose 3 from 5: 10</div></div>
+      <div class="cs-item"><div class="cs-label">Probability</div><div class="cs-val">P(E) = favorable / total<br>P(not E) = 1 − P(E)<br>0 ≤ P(E) ≤ 1</div></div>
+      <div class="cs-item"><div class="cs-label">Compound Probability</div><div class="cs-val">P(A or B) = P(A)+P(B)−P(A and B)<br>Independent: P(A and B) = P(A)×P(B)<br>P(A|B) = P(A and B) / P(B)</div></div>
+      <div class="cs-item"><div class="cs-label">Normal Distribution</div><div class="cs-val">Bell-shaped, symmetric about mean.<br>~68% within μ ± 1σ<br>~95% within μ ± 2σ<br>~99.7% within μ ± 3σ</div></div>
+    </div>
+  </div>
+
+</div>
+
+</main>
+<div class="toast" id="toast"></div>
+
+<script src="data.js"></script>
+<script>
+// ══════════════════════════════════════════
+//  STATE
+// ══════════════════════════════════════════
+const SK = 'gre_math_v2';
+function loadState(){
+  try{ const s=localStorage.getItem(SK); if(s) return JSON.parse(s); }catch(e){}
+  return { done:{}, exStatus:{}, exHard:{}, fmlStar:{} };
+}
+function save(){ localStorage.setItem(SK, JSON.stringify(state)); }
+let state = loadState();
+
+const COLORS = { arithmetic:'#c8a96e', algebra:'#7c6fd4', geometry:'#4db89e', data_analysis:'#e05c5c' };
+const PARTS = ['arithmetic','algebra','geometry','data_analysis'];
+const PART_LABELS = { arithmetic:'🔢 Arithmetic', algebra:'📐 Algebra', geometry:'📏 Geometry', data_analysis:'📊 Data Analysis' };
+const PART_PAGES = { arithmetic:[3,35], algebra:[36,91], geometry:[92,124], data_analysis:[125,197] };
+
+// ══════════════════════════════════════════
+//  NAV
+// ══════════════════════════════════════════
+function showPage(id){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('on'));
+  document.querySelectorAll('.tab').forEach(t=>t.classList.remove('on'));
+  document.getElementById('page-'+id).classList.add('on');
+  const tabs=['home','study','exercises','formulas','fquiz','cheatsheet'];
+  const i=tabs.indexOf(id); if(i>=0) document.querySelectorAll('.tab')[i].classList.add('on');
+  if(id==='home') renderHome();
+  if(id==='exercises') renderExercises('all');
+  if(id==='formulas') renderFormulas('all');
+  if(id==='fquiz') updateFQPicker();
+}
+
+// ══════════════════════════════════════════
+//  HOME
+// ══════════════════════════════════════════
+function renderHome(){
+  const allTopics = MATH_DATA.structure.reduce((a,p)=>a+p.topics.length,0);
+  const doneCt = Object.values(state.done).filter(Boolean).length;
+  const exDone = Object.values(state.exStatus).filter(s=>s==='correct'||s==='wrong').length;
+  const fmlStar = Object.values(state.fmlStar).filter(Boolean).length;
+  const hardCt = Object.values(state.exHard).filter(Boolean).length;
+
+  document.getElementById('s-topics').textContent = `${doneCt}/${allTopics}`;
+  document.getElementById('s-ex').textContent = `${exDone}/50`;
+  document.getElementById('s-fml').textContent = fmlStar;
+  document.getElementById('s-hard').textContent = hardCt;
+  document.getElementById('nav-r').textContent = `${doneCt}/${allTopics} topics`;
+
+  ['home-parts','study-parts'].forEach(cid=>{
+    const c = document.getElementById(cid); if(!c) return;
+    c.innerHTML = '';
+    MATH_DATA.structure.forEach(part=>{
+      const col = COLORS[part.id];
+      const partDone = part.topics.filter(t=>state.done[t.id]).length;
+      const pct = Math.round(partDone/part.topics.length*100);
+      const pp = PART_PAGES[part.id];
+      const div = document.createElement('div');
+      div.className = 'pc'; div.style.setProperty('--cc',col);
+      div.innerHTML = `
+        <div class="pc-icon">${part.icon}</div>
+        <div class="pc-title">${part.title}</div>
+        <div class="pc-meta">${part.topics.length} topics · pp. ${pp[0]}–${pp[1]}</div>
+        <div class="pbar"><div class="pfill" style="width:${pct}%;background:${col}"></div></div>
+        <div class="pbar-lbl"><span>${partDone}/${part.topics.length} studied</span><span>${pct}%</span></div>`;
+      div.onclick = ()=>openViewer(part.id, pp[0]);
+      c.appendChild(div);
+    });
+  });
+}
+
+// ══════════════════════════════════════════
+//  STUDY / PDF VIEWER
+// ══════════════════════════════════════════
+let curPage = 1, curPartId = '';
+
+function openViewer(partId, startPg){
+  curPartId = partId;
+  document.getElementById('part-picker').style.display = 'none';
+  document.getElementById('viewer-panel').style.display = 'block';
+  showPage('study');
+
+  const part = MATH_DATA.structure.find(p=>p.id===partId);
+  const col = COLORS[partId];
+  const pp = PART_PAGES[partId];
+
+  document.getElementById('vwr-title').textContent = part.title;
+  document.getElementById('vwr-title').style.color = col;
+  document.getElementById('vwr-badge').textContent = `pp. ${pp[0]}–${pp[1]}`;
+
+  // Jump pills
+  const pills = document.getElementById('jump-pills');
+  pills.innerHTML = '';
+  part.topics.forEach(t=>{
+    const pg = MATH_DATA.page_map[t.id];
+    if(!pg) return;
+    const b = document.createElement('button');
+    b.className = 'jp'; b.textContent = `${t.id} (p.${pg})`; b.dataset.tid = t.id;
+    b.onclick = ()=>{ gotoPage(pg); highlightJump(t.id); };
+    pills.appendChild(b);
+  });
+  // Also add exercises + answers page links
+  const exKey = partId==='arithmetic'?'arith_ex':partId==='algebra'?'alg_ex':partId==='geometry'?'geom_ex':'da_ex';
+  const ansKey = exKey.replace('_ex','_ans');
+  [exKey, ansKey].forEach(k=>{
+    const pg = MATH_DATA.page_map[k];
+    if(!pg) return;
+    const b = document.createElement('button');
+    b.className = 'jp'; b.textContent = `${k.includes('ans')?'Answers':'Exercises'} (p.${pg})`;
+    b.style.borderColor = col; b.style.color = col;
+    b.onclick = ()=>gotoPage(pg);
+    pills.appendChild(b);
+  });
+
+  // Topics checklist
+  const tlist = document.getElementById('side-topics');
+  tlist.innerHTML = '';
+  document.getElementById('side-topics-title').textContent = part.title + ' Topics';
+  part.topics.forEach(t=>{
+    const isDone = !!state.done[t.id];
+    const pg = MATH_DATA.page_map[t.id] || startPg;
+    const row = document.createElement('div');
+    row.className = 'topic-row';
+    row.innerHTML = `
+      <button class="check-box ${isDone?'done':''}" id="cb-${t.id}" onclick="toggleDone('${t.id}',event)">
+        ${isDone?'✓':''}
+      </button>
+      <div class="tr-info" onclick="gotoPage(${pg});highlightJump('${t.id}')">
+        <div class="tr-title">${t.id} ${t.title}</div>
+        <div class="tr-sub">p.${pg}${isDone?' · ✓ studied':''}</div>
+      </div>`;
+    tlist.appendChild(row);
+  });
+  updateTopicsDoneCount(part);
+
+  // Formulas
+  const flist = document.getElementById('side-formulas');
+  flist.innerHTML = '';
+  (MATH_DATA.formulas[partId]||[]).forEach(f=>{
+    const starred = !!state.fmlStar[f.title];
+    const item = document.createElement('div');
+    item.className = `fml-item${starred?' starred':''}`;
+    item.style.borderLeftColor = starred ? 'var(--star)' : col;
+    item.innerHTML = `<div class="fml-title" style="color:${col}">${f.title}</div><div class="fml-text">${f.formula}</div>`;
+    item.onclick = ()=>{ toggleFmlStar(f.title, item); };
+    flist.appendChild(item);
+  });
+
+  // Exercises button
+  const exBtn = document.getElementById('side-ex-btn');
+  exBtn.textContent = `✏️ ${part.title} Exercises`;
+  exBtn.onclick = ()=>{ showPage('exercises'); setTimeout(()=>filterExByPart(partId),50); };
+
+  gotoPage(startPg);
+}
+
+function updateTopicsDoneCount(part){
+  const doneCt = part.topics.filter(t=>state.done[t.id]).length;
+  document.getElementById('side-topics-done').textContent = `${doneCt}/${part.topics.length}`;
+}
+
+function backToPicker(){
+  document.getElementById('part-picker').style.display = 'block';
+  document.getElementById('viewer-panel').style.display = 'none';
+  renderHome();
+}
+
+function gotoPage(pg){
+  pg = parseInt(pg); if(isNaN(pg)||pg<1||pg>198) return;
+  curPage = pg;
+  document.getElementById('pg-inp').value = pg;
+  // Show what section we're in
+  let label = '';
+  for(const [k,v] of Object.entries(MATH_DATA.page_map)){
+    if(v===pg){ label = k; break; }
+  }
+  document.getElementById('pg-label').textContent = label ? `→ ${label}` : '';
+  document.getElementById('pdf-frame').src = `gre-math-review.pdf#page=${pg}`;
+}
+
+function pdfPrev(){ if(curPage>1) gotoPage(curPage-1); }
+function pdfNext(){ if(curPage<198) gotoPage(curPage+1); }
+
+function highlightJump(tid){
+  document.querySelectorAll('.jp').forEach(b=>{
+    b.classList.toggle('cur', b.dataset.tid===tid);
+  });
+}
+
+function toggleDone(tid, evt){
+  evt.stopPropagation();
+  state.done[tid] = !state.done[tid];
+  save();
+  const btn = document.getElementById('cb-'+tid);
+  if(btn){ btn.className='check-box '+(state.done[tid]?'done':''); btn.textContent=state.done[tid]?'✓':''; }
+  // update the sub text
+  const sub = btn?.parentElement?.querySelector('.tr-sub');
+  if(sub){
+    const pg = MATH_DATA.page_map[tid];
+    sub.textContent = `p.${pg||'—'}${state.done[tid]?' · ✓ studied':''}`;
+  }
+  const part = MATH_DATA.structure.find(p=>p.topics.some(t=>t.id===tid));
+  if(part) updateTopicsDoneCount(part);
+  renderHome();
+  toast(state.done[tid] ? `✓ ${tid} marked as studied` : `${tid} unmarked`);
+}
+
+// ══════════════════════════════════════════
+//  EXERCISES
+// ══════════════════════════════════════════
+let curExFilter = 'all';
+
+function getAllExercises(){
+  const all = [];
+  PARTS.forEach(sec=>{ (MATH_DATA.exercises[sec]||[]).forEach(ex=>all.push({...ex,section:sec})); });
+  return all;
+}
+
+function renderExercises(filter){
+  curExFilter = filter;
+  const list = document.getElementById('ex-list');
+  list.innerHTML = '';
+  const all = getAllExercises();
+  const filtered = filter==='all' ? all
+    : filter==='hard' ? all.filter(e=>state.exHard[`${e.section}-${e.number}`])
+    : all.filter(e=>e.section===filter);
+
+  if(!filtered.length){
+    list.innerHTML = `<div style="text-align:center;padding:40px;color:var(--txt3)">No exercises found.</div>`;
+    return;
+  }
+  filtered.forEach(ex=>{
+    const key = `${ex.section}-${ex.number}`;
+    const st = state.exStatus[key]||'unseen';
+    const hard = !!state.exHard[key];
+    const col = COLORS[ex.section];
+    const secLabel = {arithmetic:'Arith',algebra:'Algebra',geometry:'Geom',data_analysis:'Data'}[ex.section];
+    const stText = st==='correct'?'✓ Correct':st==='wrong'?'✗ Wrong':hard?'⚑ Hard':'—';
+    const stClass = st==='correct'?'st-correct':st==='wrong'?'st-wrong':hard?'st-hard':'st-unseen';
+    const preview = ex.question.replace(/\n/g,' ').substring(0,65)+'…';
+    const exPg = MATH_DATA.page_map[ex.section==='arithmetic'?'arith_ex':ex.section==='algebra'?'alg_ex':ex.section==='geometry'?'geom_ex':'da_ex'];
+
+    const card = document.createElement('div');
+    card.className = 'ex-card'; card.id = `ec-${key}`;
+    card.innerHTML = `
+      <div class="ex-hd" onclick="toggleEx('${key}')">
+        <span class="ex-label" style="background:${col}22;color:${col}">${secLabel} ${ex.number}</span>
+        <span class="ex-prev">${preview}</span>
+        <span class="ex-st ${stClass}">${stText}</span>
+        <span style="color:var(--txt3);font-size:13px;transition:transform .2s" id="ea-${key}">▼</span>
+      </div>
+      <div class="ex-body" id="eb-${key}">
+        <div class="ex-q">${ex.question}</div>
+        <div class="ex-btns">
+          <button class="btn bs btn-sm" onclick="showAns('${key}')">👁 Show Answer</button>
+          <button class="btn btn-sm bok" onclick="markEx('${key}','correct')">✓ Got It</button>
+          <button class="btn btn-sm bng" onclick="markEx('${key}','wrong')">✗ Wrong</button>
+          <button class="btn btn-sm bstar ${hard?'on':''}" id="ehard-${key}" onclick="toggleExHard('${key}')">⚑ Hard</button>
+          ${exPg?`<a class="pdf-link" href="#" onclick="openViewer('${ex.section}',${exPg});return false">Open in PDF p.${exPg} →</a>`:''}
+        </div>
+        <div class="ex-ans" id="eans-${key}">${ex.answer}</div>
+      </div>`;
+    list.appendChild(card);
+  });
+}
+
+function toggleEx(key){
+  const body = document.getElementById('eb-'+key);
+  const arr = document.getElementById('ea-'+key);
+  const open = body.classList.toggle('open');
+  if(arr) arr.style.transform = open?'rotate(180deg)':'rotate(0deg)';
+}
+
+function showAns(key){
+  const el = document.getElementById('eans-'+key);
+  if(el) el.classList.add('open');
+}
+
+function markEx(key, st){
+  state.exStatus[key] = st;
+  save(); renderHome();
+  const card = document.getElementById('ec-'+key);
+  if(card){
+    const el = card.querySelector('.ex-st');
+    if(el){ el.className=`ex-st ${st==='correct'?'st-correct':'st-wrong'}`; el.textContent=st==='correct'?'✓ Correct':'✗ Wrong'; }
+  }
+  toast(st==='correct'?'✓ Marked correct':'✗ Marked wrong');
+}
+
+function toggleExHard(key){
+  state.exHard[key] = !state.exHard[key];
+  save(); renderHome();
+  const btn = document.getElementById('ehard-'+key);
+  if(btn) btn.classList.toggle('on', state.exHard[key]);
+  toast(state.exHard[key]?'⚑ Added to hard list':'Removed from hard list');
+}
+
+function collapseAll(){
+  document.querySelectorAll('.ex-body').forEach(b=>b.classList.remove('open'));
+  document.querySelectorAll('[id^="ea-"]').forEach(a=>a.style.transform='rotate(0deg)');
+}
+
+function filterEx(filter, btn){
+  document.querySelectorAll('#ex-filters .fp').forEach(p=>p.classList.remove('on'));
+  if(btn) btn.classList.add('on');
+  renderExercises(filter);
+}
+
+function filterExByPart(partId){
+  document.querySelectorAll('#ex-filters .fp').forEach(p=>{
+    p.classList.toggle('on', p.dataset && p.dataset.f===partId);
+  });
+  renderExercises(partId);
+}
+
+function resetExProgress(){
+  if(!confirm('Reset all exercise progress and hard marks?')) return;
+  state.exStatus={}; state.exHard={}; save();
+  renderExercises(curExFilter); renderHome();
+  toast('Exercise progress reset');
+}
+
+// ══════════════════════════════════════════
+//  FORMULAS
+// ══════════════════════════════════════════
+let curFmlFilter = 'all';
+
+function renderFormulas(filter){
+  curFmlFilter = filter;
+  const grid = document.getElementById('fml-grid');
+  grid.innerHTML = '';
+  PARTS.forEach(sec=>{
+    (MATH_DATA.formulas[sec]||[]).forEach(f=>{
+      const starred = !!state.fmlStar[f.title];
+      if(filter==='starred'&&!starred) return;
+      if(filter!=='all'&&filter!=='starred'&&filter!==sec) return;
+      const col = COLORS[sec];
+      const card = document.createElement('div');
+      card.className = `fml-card${starred?' starred':''}`;
+      card.style.borderLeftColor = starred?'var(--star)':col;
+      card.innerHTML = `
+        <div class="fml-card-title" style="color:${col}">${f.title}</div>
+        <div class="fml-card-formula">${f.formula}</div>
+        <div class="fml-card-hint">${starred?'⭐ Starred · click to unstar':'Click to ⭐ star for quiz'}</div>`;
+      card.onclick = ()=>toggleFmlStar(f.title, card, filter);
+      grid.appendChild(card);
+    });
+  });
+  if(!grid.children.length){
+    grid.innerHTML = `<div style="color:var(--txt3);padding:20px">No formulas match — star some first.</div>`;
+  }
+}
+
+function filterFml(filter, btn){
+  document.querySelectorAll('#fml-filters .fp').forEach(p=>p.classList.remove('on'));
+  if(btn) btn.classList.add('on');
+  renderFormulas(filter);
+}
+
+function toggleFmlStar(title, el, currentFilter){
+  state.fmlStar[title] = !state.fmlStar[title];
+  save(); renderHome(); updateFQPicker();
+  if(el){
+    el.classList.toggle('starred', state.fmlStar[title]);
+    el.style.borderLeftColor = state.fmlStar[title]?'var(--star)':'';
+    const hint = el.querySelector('.fml-card-hint,.fml-item');
+    if(hint&&hint.className==='fml-card-hint') hint.textContent = state.fmlStar[title]?'⭐ Starred · click to unstar':'Click to ⭐ star for quiz';
+  }
+  toast(state.fmlStar[title]?`⭐ Starred: ${title}`:`Unstarred: ${title}`);
+  // Re-render side panel starred items
+  if(el&&el.className&&el.className.includes('fml-item')){
+    el.classList.toggle('starred', state.fmlStar[title]);
+    el.style.borderLeftColor = state.fmlStar[title]?'var(--star)':'';
+  }
+}
+
+// ══════════════════════════════════════════
+//  FORMULA QUIZ
+// ══════════════════════════════════════════
+let fqQ=[], fqIdx=0, fqRevealed=false, lastFQMode='all';
+
+function updateFQPicker(){
+  const ct = Object.values(state.fmlStar).filter(Boolean).length;
+  const sub = document.getElementById('fq-star-sub');
+  if(sub) sub.textContent = `${ct} starred formula${ct!==1?'s':''}`;
+  const btn = document.getElementById('fq-star-btn');
+  if(btn) btn.style.opacity = ct?'1':'0.4';
+}
+
+function startFQ(mode){
+  lastFQMode = mode;
+  let pool = [];
+  PARTS.forEach(sec=>{
+    (MATH_DATA.formulas[sec]||[]).forEach(f=>{
+      if(mode==='all') pool.push({...f,section:sec});
+      else if(mode==='starred'&&state.fmlStar[f.title]) pool.push({...f,section:sec});
+      else if(mode===sec) pool.push({...f,section:sec});
+    });
+  });
+  if(!pool.length){ toast('No formulas — star some first!'); return; }
+  fqQ = [...pool].sort(()=>Math.random()-.5);
+  fqIdx=0; fqRevealed=false;
+  document.getElementById('fq-picker').style.display='none';
+  document.getElementById('fq-active').style.display='block';
+  document.getElementById('fq-done').style.display='none';
+  renderFQ();
+  const btn = document.getElementById('fq-again');
+  if(btn) btn.onclick = ()=>startFQ(mode);
+}
+
+function renderFQ(){
+  if(fqIdx>=fqQ.length){
+    document.getElementById('fq-active').style.display='none';
+    document.getElementById('fq-done').style.display='block';
+    return;
+  }
+  const f = fqQ[fqIdx];
+  fqRevealed = false;
+  const pct = (fqIdx/fqQ.length)*100;
+  document.getElementById('fq-pbar').style.width = pct+'%';
+  document.getElementById('fq-ctr').textContent = `${fqIdx+1}/${fqQ.length}`;
+  document.getElementById('fq-q').textContent = f.title;
+  document.getElementById('fq-s').textContent = PART_LABELS[f.section]||'';
+  document.getElementById('fq-a').textContent = f.formula;
+  document.getElementById('fq-a').classList.remove('show');
+  document.getElementById('fq-btns').innerHTML = `<button class="btn bp" onclick="revealFQ()">Reveal →</button>`;
+}
+
+function revealFQ(){
+  if(fqRevealed) return;
+  fqRevealed = true;
+  document.getElementById('fq-a').classList.add('show');
+  document.getElementById('fq-btns').innerHTML = `
+    <button class="btn bok" onclick="nextFQ(true)">✓ Knew it</button>
+    <button class="btn bng" onclick="nextFQ(false)">✗ Missed it</button>`;
+}
+
+function nextFQ(knew){
+  if(knew) toast('✓ Nice!');
+  fqIdx++;
+  renderFQ();
+}
+
+function quitFQ(){
+  document.getElementById('fq-picker').style.display='block';
+  document.getElementById('fq-active').style.display='none';
+  document.getElementById('fq-done').style.display='none';
+  updateFQPicker();
+}
+
+// ══════════════════════════════════════════
+//  TOAST
+// ══════════════════════════════════════════
+function toast(msg){
+  const t=document.getElementById('toast');
+  t.textContent=msg; t.classList.add('show');
+  setTimeout(()=>t.classList.remove('show'),2200);
+}
+
+// ══════════════════════════════════════════
+//  KEYBOARD
+// ══════════════════════════════════════════
+document.addEventListener('keydown',e=>{
+  if(document.getElementById('page-fquiz').classList.contains('on') &&
+     document.getElementById('fq-active').style.display!=='none'){
+    if(e.key===' '&&!e.target.matches('input')){ e.preventDefault(); if(!fqRevealed) revealFQ(); }
+    if(e.key==='ArrowRight'&&fqRevealed) nextFQ(true);
+    if(e.key==='ArrowLeft'&&fqRevealed) nextFQ(false);
+  }
+  if(document.getElementById('page-study').classList.contains('on') &&
+     document.getElementById('viewer-panel').style.display!=='none'){
+    if(!e.target.matches('input')){
+      if(e.key==='ArrowLeft') pdfPrev();
+      if(e.key==='ArrowRight') pdfNext();
+    }
+  }
+});
+
+// ══════════════════════════════════════════
+//  INIT
+// ══════════════════════════════════════════
+renderHome();
+updateFQPicker();
+</script>
+</body>
+</html>
